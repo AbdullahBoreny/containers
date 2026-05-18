@@ -1,0 +1,27 @@
+  GNU nano 7.2                                      file.txt                                                
+    1  exit
+    2  ls
+    3  cd usr/src/
+    4  mdkir app
+    5  mkdir app
+    6  ls
+    7  cd app/
+    8  touch index.js
+    9  ls
+   10  exit
+   11  ls
+   12  cd -
+   13  ls
+   14  cd usr/src/app/index.js
+   15  cd usr/src/app/
+   16  ls
+   17  vim index.js
+   18  cd
+   19  apt-get update
+   20  apt-get -y install gedit
+   21  ls
+   22  exit
+   23  ls
+   24  cd usr/src/app/
+   25  ls
+                

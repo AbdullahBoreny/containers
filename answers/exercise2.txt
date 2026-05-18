@@ -1,0 +1,4 @@
+step1: docker container run -it ubuntu bash
+-root@12ecb34134ee:/#
+step2: cd /use/src && mkdir app
+step3: touch index.js
