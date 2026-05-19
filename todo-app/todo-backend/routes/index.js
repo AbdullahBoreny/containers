@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const client = require('../redis/index');
 
 const configs = require('../util/config')
 
@@ -13,6 +14,11 @@ router.get('/', async (req, res) => {
     ...configs,
     visits
   });
+});
+router.get('/statistics', async (req, res) => {
+  let count = await client.get("count");
+  console.log(count)
+  res.json({ todoCount: count });
 });
 
 module.exports = router;

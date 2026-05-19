@@ -1,8 +1,8 @@
 const express = require('express');
 const { Todo } = require('../mongo');
 const router = express.Router();
-
-/* GET todos listing. */
+const client = require('../redis/index');
+let todoCount = 0;
 router.get('/', async (_, res) => {
   const todos = await Todo.find({});
   res.send(todos);
@@ -19,14 +19,17 @@ router.put('/:id', async (req, res) => {
   res.json(todo);
 });
 
-/* POST todo to listing. */
+
 router.post('/', async (req, res) => {
   const todo = await Todo.create({
     text: req.body.text,
-    done: false
+    done: req.body.done
   });
+  todoCount++;
+  await client.set("count", todoCount);
   res.send(todo);
 });
+
 
 const singleRouter = express.Router();
 
