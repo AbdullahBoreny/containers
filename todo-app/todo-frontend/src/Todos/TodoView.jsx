@@ -9,6 +9,7 @@ const TodoView = () => {
 
   const refreshTodos = async () => {
     const { data } = await axios.get('/todos');
+    console.log(data)
     setTodos(data);
   };
 
@@ -18,6 +19,7 @@ const TodoView = () => {
 
   const createTodo = async (todo) => {
     const { data } = await axios.post('/todos', todo);
+    console.log(data)
     setTodos([...todos, data]);
   };
 
