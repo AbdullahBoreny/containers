@@ -39,9 +39,11 @@ services:
     image: todo-front-dev
     build:
       context: ./todo-frontend # The context will pick this directory as the "build context"
-      dockerfile: dev.Dockerfile # This will simply tell which dockerfile to read
+      dockerfile: ./todo-frontend/dev.Dockerfile # This will simply tell which dockerfile to read
     ports:
       - 5173:5173
+    environment:
+      - VITE_BACKEND_URL=http://localhost:8080/
     container_name: todo-front-dev # This will name the container todo-front-dev
     volumes:
       - ./todo-frontend:/usr/src/app

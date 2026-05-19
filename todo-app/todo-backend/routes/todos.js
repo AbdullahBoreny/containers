@@ -27,7 +27,7 @@ const singleRouter = express.Router();
 /* DELETE todo. */
 singleRouter.delete('/:id', async (req, res) => {
   const { id } = req.params;
-  await Todo.deleteOne(req.todo._id);
+  await Todo.findByIdAndDelete(id);
   res.sendStatus(200);
 });
 
@@ -38,8 +38,9 @@ singleRouter.get('/:id', async (req, res) => {
 });
 singleRouter.put('/:id', async (req, res) => {
   const { text, done } = req.body;
+  const { id } = req.params;
 
-  const todo = await Todo.replaceOne({ _id: req.todo._id }, { text: text, done });
+  const todo = await Todo.replaceOne({ _id: id }, { text: text, done: true });
   res.json(todo);
 });
 

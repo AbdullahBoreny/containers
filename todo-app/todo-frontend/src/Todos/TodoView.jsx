@@ -8,7 +8,7 @@ const TodoView = () => {
   const [todos, setTodos] = useState([]);
 
   const refreshTodos = async () => {
-    const { data } = await axios.get('/todos');
+    const { data } = await axios.get('/api/todos');
     console.log(data)
     setTodos(data);
   };
@@ -18,19 +18,19 @@ const TodoView = () => {
   }, []);
 
   const createTodo = async (todo) => {
-    const { data } = await axios.post('/todos', todo);
+    const { data } = await axios.post('/api/todos', todo);
     console.log(data)
     setTodos([...todos, data]);
   };
 
   const deleteTodo = async (todo) => {
-    await axios.delete(`/todos/${todo._id}`);
+    await axios.delete(`/api/todos/${todo._id}`);
     refreshTodos();
   };
 
   const completeTodo = async (todo) => {
     console.log(todo);
-    await axios.put(`/todos/${todo._id}`, {
+    await axios.put(`/api/todos/${todo._id}`, {
       text: todo.text,
       done: true
     });
