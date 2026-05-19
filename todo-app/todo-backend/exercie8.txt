@@ -3,6 +3,6 @@ output: ✔ Container todo-backend-mongo-1  Created                             
 
 steps2: docker exec -it todo-backend-mongo-1 bash
 output: root@87baec12226d:/# 
-Step 3: mongosh -u root -p example
+Step 3: mongosh -u root -p examples
 
 
