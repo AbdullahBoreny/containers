@@ -1,0 +1,8 @@
+step1: docker compose -f docker-compose.dev.yml up 
+output: ✔ Container todo-backend-mongo-1  Created                                        0.0s 
+
+steps2: docker exec -it todo-backend-mongo-1 bash
+output: root@87baec12226d:/# 
+Step 3: mongosh -u root -p example
+
+
