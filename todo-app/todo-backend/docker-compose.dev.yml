@@ -1,5 +1,23 @@
 services:
-  mongo:
+  server:
+    image: todo-backend-dev
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    depends_on:
+      db:
+        condition: service_started
+      redis:
+        condition: service_started
+    ports:
+      - 3000:3000
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - MONGO_URL=mongodb://the_username:the_password@db:27017/the_database
+    container_name: todo-backend-dev
+    volumes:
+      - ./:/usr/src/app
+  db:
     image: mongo
     ports:
       - 3456:27017
@@ -21,3 +39,4 @@ services:
 volumes:
   mongo_data:
   redis_data:
+    
