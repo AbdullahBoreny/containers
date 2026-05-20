@@ -1,0 +1,9 @@
+services:
+  app:
+    image: front-prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 8000:80
+    container_name: front-prod

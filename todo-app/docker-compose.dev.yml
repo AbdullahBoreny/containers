@@ -2,8 +2,8 @@ services:
   server:
     image: todo-backend-dev
     build:
-      context: .
-      dockerfile: ./todo-backend/dev.Dockerfile
+      context: ./todo-backend
+      dockerfile: dev.Dockerfile
     depends_on:
       db:
         condition: service_started
@@ -39,7 +39,7 @@ services:
     image: todo-front-dev
     build:
       context: ./todo-frontend # The context will pick this directory as the "build context"
-      dockerfile: ./todo-frontend/dev.Dockerfile # This will simply tell which dockerfile to read
+      dockerfile: dev.Dockerfile # This will simply tell which dockerfile to read
     ports:
       - 5173:5173
     environment:
