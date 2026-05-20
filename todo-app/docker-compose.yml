@@ -9,14 +9,12 @@ services:
         condition: service_started
       redis:
         condition: service_started
-    ports:
-      - 3000:3000
+    
     environment:
       - REDIS_URL=redis://redis:6379
       - MONGO_URL=mongodb://the_username:the_password@db:27017/the_database
-    container_name: todo-backend-dev
-    volumes:
-      - ./todo-backend:/usr/src/app
+    container_name: todo-backend
+   
   db:
     image: mongo
     ports:
@@ -27,7 +25,7 @@ services:
       MONGO_INITDB_DATABASE: the_database
     volumes:
     - ./todo-backend/mongo/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
-    - ./todo-backend/mongo_data:/data/db
+    - mongo_data:/data/db
   redis:
     image: redis
     ports:
@@ -40,13 +38,11 @@ services:
     build:
       context: ./todo-frontend # The context will pick this directory as the "build context"
       dockerfile: Dockerfile # This will simply tell which dockerfile to read
-    ports:
-      - 5173:80
+   
     environment:
       - VITE_BACKEND_URL=http://localhost:8080/
     container_name: todo-front # This will name the container todo-front-dev
-    volumes:
-      - ./todo-frontend:/usr/src/app
+   
       
   nginx:
     image: nginx:1.29
